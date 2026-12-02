@@ -64,13 +64,18 @@ Write observable, independently checkable criteria before implementation. Use `G
 1. Confirm prerequisites and capture a baseline for behavior likely to regress using the repository's existing checks.
 2. Reuse local patterns and change only what the slice needs. Keep contracts, tests, configuration, and docs aligned. Avoid unrelated cleanup and new dependencies without a clear need.
 3. Run focused automated or manual checks first, then relevant integration, contract, end-to-end, or broader regression checks. For affected boundaries, verify the failure path, state invariants, and compatibility as well as the happy path. Record environment, command or steps, result, and criterion ID. Distinguish `pass`, `fail`, and `not run`; explain missing evidence and who needs to obtain it. Do not label an implementation accepted based on planned checks.
-4. Review the diff against scope and impact. If evidence changes scope, risk, or compatibility, update the plan and resolve the decision before proceeding with affected slices.
+4. Before closing the slice, update affected authoritative docs in the same change and save verification evidence and the next step in the feature record. Do not defer relevant updates to a final documentation pass. If no documentation claim changed, leave docs untouched.
+5. Review the diff against scope and impact. If evidence changes scope, risk, or compatibility, update the plan and resolve the decision before proceeding with affected slices.
 
 ## 6. Plan release, rollback, and ownership
 
 Separate **implemented**, **verified**, **ready to release**, and **released**. For a routine change, record how to revert it and recheck behavior. For larger changes, specify deployment and activation order, cohort or exposure, required sign-offs, and what to measure, where, over which window, and who decides to proceed, pause, or back out. If a threshold is not known, assign it to an owner before rollout rather than fabricating one.
 
 Define rollback before release: trigger, operator, action order, and checks that confirm recovery. Distinguish disabling future behavior from undoing existing writes, queued work, events, or external effects. For durable changes, prove compatibility with the last supported version before relying on binary rollback; use additive changes, idempotent backfills, and delayed cleanup where appropriate. If reversal is unsafe, describe containment and a tested recovery or forward-fix path, and call out any remaining irreversible effects. Verify recovery in an appropriate non-production environment when practical. Assign owners for monitoring, cleanup, and follow-ups.
+
+## Context-compaction-safe handoff
+
+Keep the feature record in the repository's existing issue, plan, or pull request—not only in chat. At each meaningful checkpoint record exact relative paths, relevant skill links, decisions and reasons, completed and verified slices, commands and results, unresolved questions, approvals, and one concrete next action. Before handing off or expecting context compaction, update it and link the authoritative documents. On resume, read the project instruction entry point (`AGENTS.md`, `CLAUDE.md`, or the client’s documented equivalent), then the feature record and only the linked contracts/docs needed for the next action. Treat summaries as pointers; confirm important facts against the current files and diff.
 
 ## Feature record and handoff
 
