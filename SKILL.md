@@ -79,7 +79,7 @@ Keep the feature record in the repository's existing issue, plan, or pull reques
 
 ## Feature record and handoff
 
-Use the existing issue, plan, or pull request when available; otherwise respond in Markdown. Keep only applicable sections; for a small change a few bullets are enough.
+Use the existing issue, plan, or pull request when available. For multi-slice implementation without a task record, keep a short repository-local plan at a path consistent with project conventions and give its exact path in the handoff. For small completed changes or read-only requests, a Markdown response and the existing sources may suffice; do not write files in read-only mode. Keep only applicable sections.
 
 ```markdown
 ## Outcome and scope
