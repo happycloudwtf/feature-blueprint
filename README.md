@@ -20,6 +20,13 @@ For example, the first export slice might serve only the current filtered report
 
 Feature Blueprint tracks the outcome, scope, delivery sequence, acceptance evidence, and rollback across surfaces. When present, specialist blueprints govern their own concerns: codebase and product structure, API and data contracts, events and integrations, UI and workflows, configuration, security, observability, and documentation. See [the coordination table in SKILL.md](SKILL.md#2-map-impact-and-coordinate-specialists) for the handoff for each surface. The skill also works on its own.
 
+See the [Blueprint Skills catalog](https://github.com/happycloudwtf/codebase-blueprint/blob/main/BLUEPRINTS.md) to choose which specialists to install.
+
+## Design references
+
+- [GitHub Spec Kit](https://github.com/github/spec-kit) separates specification, planning, and implementation. This skill adapts that separation into a lightweight workflow without mandating commands, templates, or persistent artifacts.
+- [Context Engineering Kit: Spec-Driven Development](https://neolab.gitbook.io/cek/plugins/sdd) informs the impact analysis and acceptance checks. This skill favors the smallest verifiable slice and uses the repository's existing checks.
+
 ## License
 
 [MIT](LICENSE)
