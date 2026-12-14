@@ -36,9 +36,11 @@ Consult only relevant sibling skills when available. They own the detail for the
 | Repeated entities or capabilities | `product-structure-blueprint`: canonical shape and invariants |
 | Public requests, responses, errors, or versioning | `api-contract-blueprint`: consumer-visible compatibility |
 | Persistence, lifecycle, or migration | `data-model-blueprint`: integrity, backfill, and mixed-version safety |
+| New or changed SQL service, consequential query, or Redis state | [Database Operations](https://github.com/happycloudwtf/database-operations-blueprint/blob/main/SKILL.md) for target, access and recovery; [SQL Query](https://github.com/happycloudwtf/sql-query-blueprint/blob/main/SKILL.md) for SQL correctness and execution evidence; [Redis](https://github.com/happycloudwtf/redis-blueprint/blob/main/SKILL.md) for keys, invalidation and outages. Link the affected project records from the feature slice. |
 | Events, queues, or asynchronous consumers | `event-architecture-blueprint`: schema, ordering, retries, and duplicates |
 | External systems or providers | `integration-blueprint`: failure handling and ownership |
 | User interface or interaction | `ui-consistency-blueprint`: existing patterns, states, and accessibility |
+| New or unresolved visual direction | [Design Direction Blueprint](https://github.com/happycloudwtf/design-direction-blueprint/blob/main/SKILL.md): interview and approved rules; link acceptance criteria to the relevant design record section without duplicating it |
 | Multi-step process or human handoff | `workflow-blueprint`: transitions, ownership, and recovery |
 | Flags, defaults, or environment settings | `configuration-blueprint`: precedence and safe defaults |
 | Permissions, trust boundaries, or sensitive data | `security-blueprint`: access, privacy, and misuse resistance |
@@ -56,6 +58,7 @@ For meaningful choices, compare the smallest viable change or reuse against a cr
 Write observable, independently checkable criteria before implementation. Use `Given <state and actor>, when <action>, then <observable result>` or an equivalent testable statement. Specify relevant negative behavior and unchanged state as well as success. Cover permissions, boundaries, failures, retries, and compatibility only where they matter. Avoid implementation details unless they are actual constraints.
 
 - Give each criterion a stable ID on multi-slice work (e.g., `AC-1`), and map it to a slice and check.
+- If selecting checks is non-trivial, use [Testing & Quality](https://github.com/happycloudwtf/testing-quality-blueprint/blob/main/SKILL.md) and file `criterion → check → result/evidence or gap` in the existing feature record. For routine changes, use the repository's focused checks without loading another skill.
 - Start with the narrowest end-to-end behavior through all layers it needs. Each slice should be independently reviewable and verifiable, with existing behavior still working. A slice may be merged but kept unavailable until dependencies, checks, or approvals are ready.
 - Order slices by dependencies and risk. Allow an enabling step (e.g., additive schema change) where necessary; name the slice it unblocks, its independent safety check, and when transitional code is removed. Do not count layer-by-layer scaffolding as delivered capability.
 
