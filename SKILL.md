@@ -46,6 +46,7 @@ Consult only relevant sibling skills when available. They own the detail for the
 | Permissions, trust boundaries, or sensitive data | `security-blueprint`: access, privacy, and misuse resistance |
 | Health signals or troubleshooting | `observability-blueprint`: signals, thresholds, and alerts |
 | User, developer, or operator guidance | `documentation-blueprint`: docs, examples, and runbooks |
+| A repeated operator or maintenance task should become a reusable command | [Project Automation](https://github.com/happycloudwtf/project-automation-blueprint/blob/main/SKILL.md): assess whether to automate, define the command contract, verify safeguards, and link it from existing project docs |
 
 ## 3. Define requirements and compare approaches
 
